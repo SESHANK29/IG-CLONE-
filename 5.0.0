@@ -1,0 +1,17 @@
+Collecting django-imagekit
+  Downloading django_imagekit-5.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting django-appconf (from django-imagekit)
+  Downloading django_appconf-1.1.0-py3-none-any.whl.metadata (5.2 kB)
+Collecting pilkit (from django-imagekit)
+  Downloading pilkit-3.0-py3-none-any.whl.metadata (4.0 kB)
+Requirement already satisfied: django in c:\users\sesan\anaconda3\envs\fb\lib\site-packages (from django-appconf->django-imagekit) (5.2.5)
+Requirement already satisfied: asgiref>=3.8.1 in c:\users\sesan\anaconda3\envs\fb\lib\site-packages (from django->django-appconf->django-imagekit) (3.9.1)
+Requirement already satisfied: sqlparse>=0.3.1 in c:\users\sesan\anaconda3\envs\fb\lib\site-packages (from django->django-appconf->django-imagekit) (0.5.3)
+Requirement already satisfied: tzdata in c:\users\sesan\anaconda3\envs\fb\lib\site-packages (from django->django-appconf->django-imagekit) (2025.2)
+Requirement already satisfied: Pillow>=7.0 in c:\users\sesan\anaconda3\envs\fb\lib\site-packages (from pilkit->django-imagekit) (11.3.0)
+Downloading django_imagekit-5.0.0-py3-none-any.whl (39 kB)
+Downloading django_appconf-1.1.0-py3-none-any.whl (6.4 kB)
+Downloading pilkit-3.0-py3-none-any.whl (20 kB)
+Installing collected packages: pilkit, django-appconf, django-imagekit
+
+Successfully installed django-appconf-1.1.0 django-imagekit-5.0.0 pilkit-3.0

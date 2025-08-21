@@ -1,0 +1,63 @@
+{% extends "insta/base.html" %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Edit Profile | Instagram Clone{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 600px;">
+
+  <!-- Card -->
+  <div class="card bg-dark text-light shadow rounded-4 border-0">
+    <div class="card-body p-4">
+      
+      <!-- Heading -->
+      <h3 class="mb-4 text-center fw-bold">Edit Profile</h3>
+
+      <!-- Current Profile Picture -->
+      <div class="text-center mb-4">
+        {% if request.user.profile.profile_picture %}
+          <img src="{{ request.user.profile.profile_picture.url }}" 
+               class="rounded-circle shadow" 
+               alt="Profile Picture" 
+               width="120" height="120">
+        {% else %}
+          <img src="{% static 'img/default-avatar.png' %}" 
+               class="rounded-circle shadow" 
+               alt="Default Profile Picture" 
+               width="120" height="120">
+        {% endif %}
+      </div>
+
+      <!-- Form -->
+      <form method="POST" enctype="multipart/form-data" class="needs-validation">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          <label class="form-label text-light">Profile Picture</label>
+          {{ form.profile_picture }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-light">Bio</label>
+          {{ form.bio|add_class:"form-control bg-dark text-light border-secondary" }}
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-light fw-semibold rounded-pill">
+            Save Changes
+          </button>
+        </div>
+      </form>
+
+      <!-- Back to Profile -->
+      <div class="text-center mt-3">
+        <a href="{% url 'view_profile' request.user.username %}" class="text-decoration-none text-secondary">
+          ← Back to Profile
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
